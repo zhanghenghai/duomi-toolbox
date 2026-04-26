@@ -6,6 +6,9 @@ Write-Host "  Flutter Tools - Automated Build" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
+$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+Set-Location $ScriptDir
+
 # Configuration
 $AppName = "Flutter Tools"
 $AppVersion = "1.0.0"
