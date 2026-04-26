@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net6.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    
+    <!-- 独立发布配置 - 用户不需要安装 .NET -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishTrimmed>false</PublishTrimmed>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    
+    <!-- 应用信息 -->
+    <AssemblyName>WidgetContainer</AssemblyName>
+    <RootNamespace>WidgetContainer</RootNamespace>
+    <Version>1.0.0</Version>
+    <Company>Flutter Tools</Company>
+    <Product>Widget Container</Product>
+    <Description>桌面小部件容器 - 独立进程承载所有小部件</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- JSON 序列化 -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2792.45" />
+    <PackageReference Include="NSec.Cryptography" Version="22.4.0" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <!-- 音频捕获（用于音效可视化） -->
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <!-- WMI 支持（用于获取温度） -->
+    <PackageReference Include="System.Management" Version="6.0.0" />
+    <!-- 性能计数器支持 -->
+    <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="6.0.1" />
+    <!-- TTS语音支持 -->
+    <PackageReference Include="System.Speech" Version="6.0.0" />
+    <!-- 屏幕录制 - SharpDX MediaFoundation (Windows 原生 MP4 支持) -->
+    <PackageReference Include="SharpDX" Version="4.2.0" />
+    <PackageReference Include="SharpDX.Direct3D11" Version="4.2.0" />
+    <PackageReference Include="SharpDX.DXGI" Version="4.2.0" />
+    <PackageReference Include="SharpDX.MediaFoundation" Version="4.2.0" />
+    <!-- 图片处理 -->
+    <PackageReference Include="System.Drawing.Common" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 系统信息（用于获取内存使用率） -->
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <Content Include="Web\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,49 @@
+<local:WidgetWindow x:Class="WidgetContainer.Widgets.StickyNoteWidgetWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:WidgetContainer.Widgets"
+        Title="便签"
+        Width="260" Height="240">
+    
+    <Border x:Name="ContentBorder" 
+            Background="#E0FFF59D" 
+            CornerRadius="8"
+            MouseLeftButtonDown="OnHeaderMouseDown">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            
+            <!-- 标题栏 -->
+            <Border Grid.Row="0" 
+                    Background="#20000000" 
+                    CornerRadius="8,8,0,0">
+                <Grid Margin="12,0">
+                    <TextBlock Text="📝 便签" 
+                               Foreground="#80000000" 
+                               FontSize="12"
+                               FontFamily="Microsoft YaHei UI"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"/>
+                </Grid>
+            </Border>
+            
+            <!-- 文本输入区域 -->
+            <TextBox x:Name="NoteTextBox"
+                     Grid.Row="1"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     Foreground="#DD000000"
+                     FontSize="14"
+                     FontFamily="Microsoft YaHei UI"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     AcceptsTab="True"
+                     VerticalScrollBarVisibility="Auto"
+                     Padding="12"
+                     Text=""
+                     TextChanged="OnTextChanged"/>
+        </Grid>
+    </Border>
+</local:WidgetWindow>

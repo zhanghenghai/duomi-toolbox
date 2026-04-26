@@ -1,0 +1,58 @@
+<local:WidgetWindow x:Class="WidgetContainer.Widgets.CountdownWidgetWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:WidgetContainer.Widgets"
+        Title="倒计时"
+        Width="260" 
+        MinHeight="160" 
+        MaxHeight="400">
+    
+    <Border x:Name="ContentBorder" 
+            Background="#B0202020" 
+            CornerRadius="16"
+            MouseLeftButtonDown="OnHeaderMouseDown">
+        
+        <!-- 主内容区域 -->
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 标题栏 -->
+            <TextBlock Grid.Row="0" 
+                       Text="⏰ 倒计时" 
+                       Foreground="#80FFFFFF" 
+                       FontSize="12"
+                       FontFamily="Microsoft YaHei UI"
+                       HorizontalAlignment="Left"
+                       Margin="0,0,0,15"/>
+
+            <!-- 内容区域 -->
+            <Grid Grid.Row="1">
+                <!-- 空状态提示 -->
+                <StackPanel x:Name="EmptyStatePanel"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Visibility="Collapsed">
+                    <TextBlock Text="暂无倒计时" 
+                               Foreground="#CCFFFFFF" 
+                               FontSize="14"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,4"/>
+                    <TextBlock Text="请在设置中添加倒计时" 
+                               Foreground="#80FFFFFF" 
+                               FontSize="11"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+                
+                <!-- 倒计时列表 -->
+                <ScrollViewer x:Name="CountdownScrollViewer"
+                              VerticalScrollBarVisibility="Hidden"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="CountdownListPanel"/>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Border>
+</local:WidgetWindow>

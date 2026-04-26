@@ -1,0 +1,15 @@
+<Window x:Class="WidgetContainer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WidgetContainer"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Visibility="Hidden"
+        Width="1" Height="1">
+    <!-- 
+    主窗口是隐藏的，仅用于托管 IPC 服务
+    所有小部件都是独立的窗口
+    -->
+</Window>

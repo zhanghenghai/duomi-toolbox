@@ -1,0 +1,34 @@
+# Root-level build artifacts
+widget_container/bin/
+widget_container/obj/
+
+# Installer outputs
+flutter_tools/installer/
+flutter_tools/build/
+flutter_tools/.dart_tool/
+
+# Tool build outputs
+flutter_tools/tools/*.exe
+flutter_tools/tools/*.pdb
+flutter_tools/tools/test_screenshot.png
+flutter_tools/tools/Microsoft.Web.WebView2*.xml
+flutter_tools/tools/VideoRecorder/bin/
+flutter_tools/tools/VideoRecorder/obj/
+
+# WidgetContainer runtime outputs
+flutter_tools/tools/WidgetContainer.exe.WebView2/
+flutter_tools/tools/WidgetContainer.pdb
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# IDE and local workspace files
+.idea/
+.kiro/
+.qoder/
+
+# Local release/private config
+proxy-api.local.json
+flutter_tools/proxy-api.local.json
+widget_container/proxy-api.local.json
